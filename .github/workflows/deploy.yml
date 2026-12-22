@@ -3,8 +3,9 @@
 #
 # main / tags v* : images :latest (V1, deploy/) et :v2 (V2, deploy/v2), plus
 # l'image scrubber-check (deploy/check). Un push sur une autre branche, ou un
-# lancement manuel, ne construit que l'image :v2 pour la tester sans toucher
-# la production.
+# lancement manuel, ne construit que des images éphémères `:<sha>` (V1, V2 et
+# scrubber-check) : les tags flottants :latest / :v2 ne sont jamais écrasés
+# depuis une branche, la production n'est donc pas touchée.
 
 name: Build & Push
 
@@ -59,7 +60,9 @@ jobs:
             ghcr.io/inseefrlab/scrubber-check:${{ github.sha }}
             ghcr.io/inseefrlab/scrubber-check:latest
 
-  build-push-v2:
+  build-push-branch:
+    # Autre branche ou lancement manuel : uniquement des images éphémères,
+    # jamais :latest ni :v2 (les tags flottants restent réservés à main/tags).
     if: github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
@@ -73,11 +76,10 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build & push (V2)
+      - name: Build & push (V2 éphémère)
         uses: docker/build-push-action@v5
         with:
           context: .
           push: true
           tags: |
-            ghcr.io/inseefrlab/metadata-scrubber:v2
             ghcr.io/inseefrlab/metadata-scrubber:v2-${{ github.sha }}

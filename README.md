@@ -587,8 +587,8 @@ dossiers de sortie sont distincts, les décisions et le référentiel de la V2 n
 modifient pas ceux de la V1. Mise en place :
 
 ```bash
-# 1. Image :v2 : construite à chaque push sur main et les tags, ou sur une
-#    autre branche via « Run workflow »
+# 1. Image :v2 : construite à chaque push sur main et les tags (une autre
+#    branche ne construit que des images éphémères v2-<sha>)
 # 2. Déclarer l'application Argo CD (une fois)
 kubectl apply -f deploy/v2/application.yaml -n projet-metadonnees-rmes
 # 3. (Facultatif) partir du référentiel de la V1
@@ -599,7 +599,8 @@ kubectl rollout restart deployment/metadata-scrubber-v2 -n projet-metadonnees-rm
 ```
 
 Depuis la fusion de `refactor/use-api` dans `main`, la V2 suit `main` par
-défaut. Pour suivre une autre branche, changer `targetRevision` dans
-`deploy/v2/application.yaml` (un push sur cette branche construit l'image
-`:v2`). Pour supprimer la V2 :
+défaut. Pour la tester sur une autre branche, pointer `targetRevision` sur
+cette branche dans `deploy/v2/application.yaml` puis le déploiement sur
+l'image éphémère `metadata-scrubber:v2-<sha>` produite par le workflow.
+Pour supprimer la V2 :
 `kubectl delete application metadata-scrubber-v2 -n projet-metadonnees-rmes`.
