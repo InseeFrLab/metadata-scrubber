@@ -9,8 +9,6 @@ from __future__ import annotations
 import base64
 import os
 import secrets
-from typing import Callable
-
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.requests import Request

@@ -20,9 +20,13 @@ import json
 import os
 from collections import defaultdict
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from metadata_scrubber.levels import suggest_level
 from metadata_scrubber.quality import split_codes
+
+if TYPE_CHECKING:
+    from metadata_scrubber.types import CodeList
 
 
 @dataclass

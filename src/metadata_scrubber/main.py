@@ -19,7 +19,6 @@ CodeLists identifiées avec leur liste de doublons par paire.)
 from __future__ import annotations
 
 import argparse
-import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
