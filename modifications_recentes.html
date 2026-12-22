@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -73,14 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-55617497126496852ff9f5a59253c640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -112,19 +113,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Metadata Scrubber</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -134,8 +134,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Accueil</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./demarrage.html"> 
+<span class="menu-text">Prise en main</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./guide_utilisateur.html"> 
 <span class="menu-text">Guide Utilisateur</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./scrubber_check.html"> 
+<span class="menu-text">Service de contrôle</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./note_methodologique_dedoublonnage.html"> 
@@ -149,6 +157,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -157,53 +166,62 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#suite-des-observations" id="toc-suite-des-observations" class="nav-link active" data-scroll-target="#suite-des-observations"><span class="header-section-number">1</span> Suite des observations</a>
+  <li><a href="#refonte-de-linterface" id="toc-refonte-de-linterface" class="nav-link active" data-scroll-target="#refonte-de-linterface"><span class="header-section-number">1</span> Refonte de l’interface</a></li>
+  <li><a href="#api-métadonnées-niveaux-et-pré-contrôle" id="toc-api-métadonnées-niveaux-et-pré-contrôle" class="nav-link" data-scroll-target="#api-métadonnées-niveaux-et-pré-contrôle"><span class="header-section-number">2</span> API Métadonnées, niveaux et pré-contrôle</a>
   <ul class="collapse">
-  <li><a href="#vue-densemble" id="toc-vue-densemble" class="nav-link" data-scroll-target="#vue-densemble"><span class="header-section-number">1.1</span> Vue d’ensemble</a></li>
-  <li><a href="#rattachement-des-variables" id="toc-rattachement-des-variables" class="nav-link" data-scroll-target="#rattachement-des-variables"><span class="header-section-number">1.2</span> Rattachement des variables</a></li>
-  <li><a href="#phase-floue-appariement-par-valeur" id="toc-phase-floue-appariement-par-valeur" class="nav-link" data-scroll-target="#phase-floue-appariement-par-valeur"><span class="header-section-number">1.3</span> Phase floue : appariement par valeur</a></li>
-  <li><a href="#décisions-conservées-et-listes-écartées" id="toc-décisions-conservées-et-listes-écartées" class="nav-link" data-scroll-target="#décisions-conservées-et-listes-écartées"><span class="header-section-number">1.4</span> Décisions conservées et listes écartées</a></li>
-  <li><a href="#changer-la-liste-maître" id="toc-changer-la-liste-maître" class="nav-link" data-scroll-target="#changer-la-liste-maître"><span class="header-section-number">1.5</span> Changer la liste maître</a></li>
-  <li><a href="#codes-déchappement" id="toc-codes-déchappement" class="nav-link" data-scroll-target="#codes-déchappement"><span class="header-section-number">1.6</span> Codes d’échappement</a></li>
-  <li><a href="#listes-suspectes" id="toc-listes-suspectes" class="nav-link" data-scroll-target="#listes-suspectes"><span class="header-section-number">1.7</span> Listes suspectes</a></li>
-  <li><a href="#versions-ddi-et-filiation" id="toc-versions-ddi-et-filiation" class="nav-link" data-scroll-target="#versions-ddi-et-filiation"><span class="header-section-number">1.8</span> Versions DDI et filiation</a></li>
-  <li><a href="#api" id="toc-api" class="nav-link" data-scroll-target="#api"><span class="header-section-number">1.9</span> API</a></li>
-  <li><a href="#tests-ajoutés" id="toc-tests-ajoutés" class="nav-link" data-scroll-target="#tests-ajoutés"><span class="header-section-number">1.10</span> Tests ajoutés</a></li>
-  <li><a href="#reste-à-traiter" id="toc-reste-à-traiter" class="nav-link" data-scroll-target="#reste-à-traiter"><span class="header-section-number">1.11</span> Reste à traiter</a></li>
+  <li><a href="#vue-densemble" id="toc-vue-densemble" class="nav-link" data-scroll-target="#vue-densemble"><span class="header-section-number">2.1</span> Vue d’ensemble</a></li>
+  <li><a href="#mesures-sur-la-série-bts-s1998" id="toc-mesures-sur-la-série-bts-s1998" class="nav-link" data-scroll-target="#mesures-sur-la-série-bts-s1998"><span class="header-section-number">2.2</span> Mesures sur la série BTS (<code>s1998</code>)</a></li>
+  <li><a href="#onglet-validation" id="toc-onglet-validation" class="nav-link" data-scroll-target="#onglet-validation"><span class="header-section-number">2.3</span> Onglet Validation</a></li>
+  <li><a href="#sécurité" id="toc-sécurité" class="nav-link" data-scroll-target="#sécurité"><span class="header-section-number">2.4</span> Sécurité</a></li>
+  <li><a href="#ce-qui-nest-pas-fait" id="toc-ce-qui-nest-pas-fait" class="nav-link" data-scroll-target="#ce-qui-nest-pas-fait"><span class="header-section-number">2.5</span> Ce qui n’est pas fait</a></li>
   </ul></li>
-  <li><a href="#version-précédente-22-octobre-2026" id="toc-version-précédente-22-octobre-2026" class="nav-link" data-scroll-target="#version-précédente-22-octobre-2026"><span class="header-section-number">2</span> Version précédente (22 octobre 2026)</a></li>
-  <li><a href="#onglet-validation-des-doublons" id="toc-onglet-validation-des-doublons" class="nav-link" data-scroll-target="#onglet-validation-des-doublons"><span class="header-section-number">3</span> Onglet Validation des doublons</a>
+  <li><a href="#suite-des-observations" id="toc-suite-des-observations" class="nav-link" data-scroll-target="#suite-des-observations"><span class="header-section-number">3</span> Suite des observations</a>
   <ul class="collapse">
-  <li><a href="#deux-colonnes" id="toc-deux-colonnes" class="nav-link" data-scroll-target="#deux-colonnes"><span class="header-section-number">3.1</span> Deux colonnes</a></li>
-  <li><a href="#filtres" id="toc-filtres" class="nav-link" data-scroll-target="#filtres"><span class="header-section-number">3.2</span> Filtres</a></li>
-  <li><a href="#lisibilité-des-badges" id="toc-lisibilité-des-badges" class="nav-link" data-scroll-target="#lisibilité-des-badges"><span class="header-section-number">3.3</span> Lisibilité des badges</a></li>
+  <li><a href="#vue-densemble-1" id="toc-vue-densemble-1" class="nav-link" data-scroll-target="#vue-densemble-1"><span class="header-section-number">3.1</span> Vue d’ensemble</a></li>
+  <li><a href="#rattachement-des-variables" id="toc-rattachement-des-variables" class="nav-link" data-scroll-target="#rattachement-des-variables"><span class="header-section-number">3.2</span> Rattachement des variables</a></li>
+  <li><a href="#phase-floue-appariement-par-valeur" id="toc-phase-floue-appariement-par-valeur" class="nav-link" data-scroll-target="#phase-floue-appariement-par-valeur"><span class="header-section-number">3.3</span> Phase floue : appariement par valeur</a></li>
+  <li><a href="#décisions-conservées-et-listes-écartées" id="toc-décisions-conservées-et-listes-écartées" class="nav-link" data-scroll-target="#décisions-conservées-et-listes-écartées"><span class="header-section-number">3.4</span> Décisions conservées et listes écartées</a></li>
+  <li><a href="#changer-la-liste-maître" id="toc-changer-la-liste-maître" class="nav-link" data-scroll-target="#changer-la-liste-maître"><span class="header-section-number">3.5</span> Changer la liste maître</a></li>
+  <li><a href="#codes-déchappement" id="toc-codes-déchappement" class="nav-link" data-scroll-target="#codes-déchappement"><span class="header-section-number">3.6</span> Codes d’échappement</a></li>
+  <li><a href="#listes-suspectes" id="toc-listes-suspectes" class="nav-link" data-scroll-target="#listes-suspectes"><span class="header-section-number">3.7</span> Listes suspectes</a></li>
+  <li><a href="#versions-ddi-et-filiation" id="toc-versions-ddi-et-filiation" class="nav-link" data-scroll-target="#versions-ddi-et-filiation"><span class="header-section-number">3.8</span> Versions DDI et filiation</a></li>
+  <li><a href="#api" id="toc-api" class="nav-link" data-scroll-target="#api"><span class="header-section-number">3.9</span> API</a></li>
+  <li><a href="#tests-ajoutés" id="toc-tests-ajoutés" class="nav-link" data-scroll-target="#tests-ajoutés"><span class="header-section-number">3.10</span> Tests ajoutés</a></li>
+  <li><a href="#reste-à-traiter" id="toc-reste-à-traiter" class="nav-link" data-scroll-target="#reste-à-traiter"><span class="header-section-number">3.11</span> Reste à traiter</a></li>
   </ul></li>
-  <li><a href="#registre-nettoyé" id="toc-registre-nettoyé" class="nav-link" data-scroll-target="#registre-nettoyé"><span class="header-section-number">4</span> Registre nettoyé</a>
+  <li><a href="#version-précédente-22-octobre-2026" id="toc-version-précédente-22-octobre-2026" class="nav-link" data-scroll-target="#version-précédente-22-octobre-2026"><span class="header-section-number">4</span> Version précédente (22 octobre 2026)</a></li>
+  <li><a href="#onglet-validation-des-doublons" id="toc-onglet-validation-des-doublons" class="nav-link" data-scroll-target="#onglet-validation-des-doublons"><span class="header-section-number">5</span> Onglet Validation des doublons</a>
   <ul class="collapse">
-  <li><a href="#ajout-en-lot" id="toc-ajout-en-lot" class="nav-link" data-scroll-target="#ajout-en-lot"><span class="header-section-number">4.1</span> Ajout en lot</a></li>
-  <li><a href="#retrait-dune-liste-ajoutée-par-erreur" id="toc-retrait-dune-liste-ajoutée-par-erreur" class="nav-link" data-scroll-target="#retrait-dune-liste-ajoutée-par-erreur"><span class="header-section-number">4.2</span> Retrait d’une liste ajoutée par erreur</a></li>
+  <li><a href="#deux-colonnes" id="toc-deux-colonnes" class="nav-link" data-scroll-target="#deux-colonnes"><span class="header-section-number">5.1</span> Deux colonnes</a></li>
+  <li><a href="#filtres" id="toc-filtres" class="nav-link" data-scroll-target="#filtres"><span class="header-section-number">5.2</span> Filtres</a></li>
+  <li><a href="#lisibilité-des-badges" id="toc-lisibilité-des-badges" class="nav-link" data-scroll-target="#lisibilité-des-badges"><span class="header-section-number">5.3</span> Lisibilité des badges</a></li>
   </ul></li>
-  <li><a href="#détection" id="toc-détection" class="nav-link" data-scroll-target="#détection"><span class="header-section-number">5</span> Détection</a>
+  <li><a href="#registre-nettoyé" id="toc-registre-nettoyé" class="nav-link" data-scroll-target="#registre-nettoyé"><span class="header-section-number">6</span> Registre nettoyé</a>
   <ul class="collapse">
-  <li><a href="#score-flou-symétrique" id="toc-score-flou-symétrique" class="nav-link" data-scroll-target="#score-flou-symétrique"><span class="header-section-number">5.1</span> Score flou symétrique</a></li>
-  <li><a href="#confiance-100-réservé-à-lexact" id="toc-confiance-100-réservé-à-lexact" class="nav-link" data-scroll-target="#confiance-100-réservé-à-lexact"><span class="header-section-number">5.2</span> Confiance : 100 % réservé à l’exact</a></li>
-  <li><a href="#double-signalement-entre-phases" id="toc-double-signalement-entre-phases" class="nav-link" data-scroll-target="#double-signalement-entre-phases"><span class="header-section-number">5.3</span> Double signalement entre phases</a></li>
-  <li><a href="#badges-propres-à-la-liste-principale" id="toc-badges-propres-à-la-liste-principale" class="nav-link" data-scroll-target="#badges-propres-à-la-liste-principale"><span class="header-section-number">5.4</span> Badges propres à la liste principale</a></li>
+  <li><a href="#ajout-en-lot" id="toc-ajout-en-lot" class="nav-link" data-scroll-target="#ajout-en-lot"><span class="header-section-number">6.1</span> Ajout en lot</a></li>
+  <li><a href="#retrait-dune-liste-ajoutée-par-erreur" id="toc-retrait-dune-liste-ajoutée-par-erreur" class="nav-link" data-scroll-target="#retrait-dune-liste-ajoutée-par-erreur"><span class="header-section-number">6.2</span> Retrait d’une liste ajoutée par erreur</a></li>
   </ul></li>
-  <li><a href="#étape-sémantique-visible" id="toc-étape-sémantique-visible" class="nav-link" data-scroll-target="#étape-sémantique-visible"><span class="header-section-number">6</span> Étape sémantique visible</a></li>
-  <li><a href="#sorties-dun-run" id="toc-sorties-dun-run" class="nav-link" data-scroll-target="#sorties-dun-run"><span class="header-section-number">7</span> Sorties d’un run</a></li>
-  <li><a href="#api-1" id="toc-api-1" class="nav-link" data-scroll-target="#api-1"><span class="header-section-number">8</span> API</a></li>
-  <li><a href="#hors-périmètre-à-lépoque" id="toc-hors-périmètre-à-lépoque" class="nav-link" data-scroll-target="#hors-périmètre-à-lépoque"><span class="header-section-number">9</span> Hors périmètre à l’époque</a></li>
-  <li><a href="#tests-ajoutés-1" id="toc-tests-ajoutés-1" class="nav-link" data-scroll-target="#tests-ajoutés-1"><span class="header-section-number">10</span> Tests ajoutés</a></li>
+  <li><a href="#détection" id="toc-détection" class="nav-link" data-scroll-target="#détection"><span class="header-section-number">7</span> Détection</a>
+  <ul class="collapse">
+  <li><a href="#score-flou-symétrique" id="toc-score-flou-symétrique" class="nav-link" data-scroll-target="#score-flou-symétrique"><span class="header-section-number">7.1</span> Score flou symétrique</a></li>
+  <li><a href="#confiance-100-réservé-à-lexact" id="toc-confiance-100-réservé-à-lexact" class="nav-link" data-scroll-target="#confiance-100-réservé-à-lexact"><span class="header-section-number">7.2</span> Confiance : 100 % réservé à l’exact</a></li>
+  <li><a href="#double-signalement-entre-phases" id="toc-double-signalement-entre-phases" class="nav-link" data-scroll-target="#double-signalement-entre-phases"><span class="header-section-number">7.3</span> Double signalement entre phases</a></li>
+  <li><a href="#badges-propres-à-la-liste-principale" id="toc-badges-propres-à-la-liste-principale" class="nav-link" data-scroll-target="#badges-propres-à-la-liste-principale"><span class="header-section-number">7.4</span> Badges propres à la liste principale</a></li>
+  </ul></li>
+  <li><a href="#étape-sémantique-visible" id="toc-étape-sémantique-visible" class="nav-link" data-scroll-target="#étape-sémantique-visible"><span class="header-section-number">8</span> Étape sémantique visible</a></li>
+  <li><a href="#sorties-dun-run" id="toc-sorties-dun-run" class="nav-link" data-scroll-target="#sorties-dun-run"><span class="header-section-number">9</span> Sorties d’un run</a></li>
+  <li><a href="#api-1" id="toc-api-1" class="nav-link" data-scroll-target="#api-1"><span class="header-section-number">10</span> API</a></li>
+  <li><a href="#hors-périmètre-à-lépoque" id="toc-hors-périmètre-à-lépoque" class="nav-link" data-scroll-target="#hors-périmètre-à-lépoque"><span class="header-section-number">11</span> Hors périmètre à l’époque</a></li>
+  <li><a href="#tests-ajoutés-1" id="toc-tests-ajoutés-1" class="nav-link" data-scroll-target="#tests-ajoutés-1"><span class="header-section-number">12</span> Tests ajoutés</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -224,15 +242,154 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Ce document décrit les changements récents en deux parties :</p>
-<ol type="1">
+<p>Ce document décrit les changements récents en quatre parties :</p>
+<ol start="0" type="1">
+<li><strong>Refonte de l’interface</strong> : étapes Analyser → Valider → Référentiel, thème clair et sombre, comparaison des codes côte à côte.</li>
+<li><strong>API Métadonnées, niveaux et pré-contrôle</strong> : lecture des opérations dans l’API de l’Insee, lignée <code>BasedOnObject</code>, trois niveaux de CodeLists, service de contrôle <code>scrubber-check</code>, ergonomie de l’onglet Validation (plan : <code>PLAN_API.md</code>).</li>
 <li><strong>Suite des observations</strong> : traitement des remarques de <code>observations.md</code> sur les doublons BTS, BPE et EAR (branche <code>fix/rattachement-variables</code>).</li>
 <li><strong>Version précédente</strong> : onglet Validation en deux colonnes, correctifs de détection et sorties datées (commits du 22 octobre, depuis <code>4be5503</code>).</li>
 </ol>
-<section id="suite-des-observations" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Suite des observations</h1>
-<section id="vue-densemble" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="vue-densemble"><span class="header-section-number">1.1</span> Vue d’ensemble</h2>
+<section id="refonte-de-linterface" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Refonte de l’interface</h1>
+<p>L’apparence de l’appli a été revue pour la rendre plus claire. Le fonctionnement (routes, fichiers produits, raccourcis) est inchangé, sauf le choix des opérations de la source API (voir plus bas).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Avant</th>
+<th>Après</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4 onglets aux en-têtes de couleurs différentes</td>
+<td>Barre d’application avec les étapes <strong>1 Analyser → 2 Valider → 3 Référentiel</strong>, et <strong>Pré-contrôle</strong> à part ; en-têtes neutres</td>
+</tr>
+<tr class="even">
+<td>Dossier de sortie saisi dans 3 onglets</td>
+<td>Un seul réglage dans la barre du haut, avec le run ouvert, l’état d’enregistrement et l’état du serveur</td>
+</tr>
+<tr class="odd">
+<td>Emoji comme icônes</td>
+<td>Jeu d’icônes à trait ; identifiants, URN et codes en police à chasse fixe</td>
+</tr>
+<tr class="even">
+<td>Couleurs Bootstrap fixes, pas de mode sombre</td>
+<td>Palette sobre suivant le thème du système ; vert, rouge et ambre réservés aux décisions, une teinte par niveau et par statut de pré-contrôle</td>
+</tr>
+<tr class="odd">
+<td>Valider : 4 tuiles, 5 filtres, 4 boutons de masse</td>
+<td>Barre d’avancement, filtres en pastilles avec leur nombre, actions de masse dans un menu ; liste de gauche collante, paginée par 50</td>
+</tr>
+<tr class="even">
+<td>Comparaison des codes : tableau à 4 colonnes déplié à la demande</td>
+<td>Maître et doublon côte à côte, une ligne par code, différences marquées ≠ / − / +</td>
+</tr>
+<tr class="odd">
+<td>Registre nettoyé : formulaires dépliés pour chaque entrée</td>
+<td><strong>Référentiel</strong> : tableau avec onglets par niveau, édition dans un panneau latéral, barre « modifications non enregistrées » ; chargé à l’ouverture</td>
+</tr>
+<tr class="even">
+<td>Pré-contrôle : badges et tableau</td>
+<td>Zone de dépôt du fichier, barre de répartition des statuts, tableau groupé par statut</td>
+</tr>
+</tbody>
+</table>
+<p>Une maquette interactive a précédé l’implémentation. Les captures du guide ont été refaites.</p>
+<p><strong>Source API : séries et opérations.</strong> Les deux champs sont des listes déroulantes « identifiant – nom », filtrées pendant la frappe (identifiant ou nom, sans tenir compte des accents) ; chaque choix devient une étiquette supprimable. Le champ <em>Opérations</em> propose les opérations des séries choisies et indique quand une série n’en a aucune ou une seule. <strong>Choisir des opérations restreint désormais leur série</strong> : avec <code>s1998</code> et <code>s2297</code>, seule l’opération <code>s2297</code> est chargée (auparavant, toute la série). Sans opération choisie, toute la série est chargée. Cette règle vaut aussi pour <code>scrubber-check index build --serie … --operation …</code>. Nouvelle route : <code>GET /api/insee/series/{id}/operations</code>.</p>
+<p><strong>Faux doublons.</strong> Un doublon rejeté peut être ajouté au référentiel depuis sa carte, et la maître dont tous les doublons sont rejetés depuis son en-tête : on garde ainsi les deux listes (ex. <code>L_DENS7</code> et <code>L_DENS3</code>). Le registre des doublons porte désormais l’URN, les opérations et les séries de chaque doublon, pour un niveau suggéré correct. La liste des identifiants de catégories est repliée sous la comparaison des codes.</p>
+<p><strong>Classement rapide dans le Référentiel.</strong> Chaque ligne porte ses pastilles de niveau (le niveau suggéré en pointillés) ; des cases à cocher permettent de classer plusieurs listes d’un coup ou de leur appliquer leur niveau suggéré, avec Annuler.</p>
+<p><strong>Avertissements de run plus explicites.</strong> Les opérations ignorées faute de description DDI sont comptées par rapport au total analysé, et les CodeLists de plus de 5000 codes exclues de la détection floue sont nommées.</p>
+</section>
+<section id="api-métadonnées-niveaux-et-pré-contrôle" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> API Métadonnées, niveaux et pré-contrôle</h1>
+<section id="vue-densemble" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="vue-densemble"><span class="header-section-number">2.1</span> Vue d’ensemble</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Thème</th>
+<th>Effet principal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source API</td>
+<td><code>--serie</code>, <code>--operation</code>, <code>--all-operations</code> (et onglet Pipeline) : plus d’export XML manuel ; provenance (opérations, séries) de chaque CodeList</td>
+</tr>
+<tr class="even">
+<td>Lignée</td>
+<td>Nouvelle détection <code>lineage</code> (<code>BasedOnObject</code>) : copies modifiées d’un millésime à l’autre</td>
+</tr>
+<tr class="odd">
+<td>Niveaux</td>
+<td>Registre nettoyé v3 : niveau officielle / commune / spécifique, source, URN, provenance</td>
+</tr>
+<tr class="even">
+<td>Nomenclatures officielles</td>
+<td><code>scrubber seed-officielles</code> : listes du COG au niveau officielle ; renvois « Voir dictionnaire » rattachés à la nomenclature</td>
+</tr>
+<tr class="odd">
+<td>Liste maître</td>
+<td>Choisie par registre, niveau validé, choix de l’expert, niveau suggéré, réutilisation</td>
+</tr>
+<tr class="even">
+<td>Pré-contrôle</td>
+<td>Service <code>scrubber-check</code> (CLI + API HTTP, image à part) et onglet <strong>🔎 Pré-contrôle</strong></td>
+</tr>
+<tr class="odd">
+<td>Validation</td>
+<td>Décisions enregistrées à chaque clic, liste des runs, raccourcis clavier, actions de masse limitées au filtre et annulables</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mesures-sur-la-série-bts-s1998" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="mesures-sur-la-série-bts-s1998"><span class="header-section-number">2.2</span> Mesures sur la série BTS (<code>s1998</code>)</h2>
+<ul>
+<li>BTS 2023 et BTS 2024 n’ont <strong>aucune</strong> CodeList commune par identifiant : chaque millésime recrée ses listes. 40 des 47 listes 2024 sont « basées sur » une liste 2023, dont 27 identiques.</li>
+<li>Le run API de la série trouve 47 candidats (27 exacts, 6 en lignée seule — copies modifiées que rien d’autre ne trouvait). 116 appels à l’API au premier run (28 s), 10 au suivant grâce au cache (7 s).</li>
+<li>7 opérations BTS sur 9 n’ont pas de fichiers DDI dans l’API ; certains fichiers d’autres opérations ne sont pas diffusés (HTTP 401) : ils sont ignorés et signalés.</li>
+<li>Avec les nomenclatures du COG amorcées, <code>N-region</code>, <code>N_Départements</code> et <code>N-pays_naissance</code> (« Voir dictionnaire ») sont rattachées aux régions, départements et pays officiels.</li>
+<li><code>scrubber-check</code> sur BTS 2024 contre la série (listes propres à BTS 2024 ignorées) : 35 doublons, 2 inclusions, 8 proches, 2 nouvelles ; même résultat contre la base complète, en 8 s.</li>
+<li>Base complète : 617 opérations, dont <strong>33 seulement</strong> ont des fichiers DDI dans l’API ; 7 083 CodeLists publiées, dont 11 utilisées par au moins deux séries (candidates « commune »). Index de 3,3 Mo, construit en 27 min la première fois.</li>
+</ul>
+</section>
+<section id="onglet-validation" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="onglet-validation"><span class="header-section-number">2.3</span> Onglet Validation</h2>
+<ul>
+<li><strong>Décisions enregistrées à chaque clic</strong> dans <code>decisions.json</code> (indicateur « ✓ Enregistré à … », bouton <em>Réessayer</em> en cas d’échec) et réappliquées à l’ouverture d’un registre. Le serveur garde un registre par chemin : deux personnes sur deux runs ne s’écrasent plus.</li>
+<li><strong>Runs</strong> choisis dans une liste (dossier de sortie commun aux onglets) ; historique des runs dans l’onglet Pipeline ; « Valider ce run » en fin de pipeline.</li>
+<li><strong>Décider</strong> : trois boutons, résumé des différences de codes sur chaque carte, comparaison ouverte d’office pour le premier doublon en attente, raccourcis <code>j</code>/<code>k</code>/<code>n</code>/<code>a</code>/<code>r</code>/<code>p</code>/<code>c</code>/<code>?</code>, enchaînement optionnel des listes.</li>
+<li><strong>Actions de masse</strong> limitées aux doublons affichés par le filtre, avec le nombre concerné, confirmation et <strong>Annuler</strong>. Les approbations de masse ne touchent pas aux doublons rejetés.</li>
+<li>Filtre par défaut <strong>À traiter</strong>, tri, filtre par niveau, une seule pastille par liste, état (run, filtres, liste) conservé dans l’adresse.</li>
+<li>Noms et libellés échappés partout (un nom contenant <code>&lt;</code> ou <code>&amp;</code> s’affiche tel quel) ; confirmations dans des fenêtres de l’application.</li>
+</ul>
+</section>
+<section id="sécurité" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sécurité"><span class="header-section-number">2.4</span> Sécurité</h2>
+<p>Le XML (fichiers déposés, réponses de l’API) est lu sans résolution d’entités ni accès réseau.</p>
+</section>
+<section id="ce-qui-nest-pas-fait" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="ce-qui-nest-pas-fait"><span class="header-section-number">2.5</span> Ce qui n’est pas fait</h2>
+<ul>
+<li>La détection d’inclusion n’existe que dans <code>scrubber-check</code>, pas dans l’entonnoir du pipeline.</li>
+<li>La reconnaissance d’une nomenclature non géographique (NAF, PCS, CJ) par sondage de <code>/codes/{nomenclature}/{niveau}/{code}</code> n’est pas faite.</li>
+<li>Les CodeLists jamais référencées ne sont exportées que pour une source XML (<code>unreferenced_codelists.json</code>) : l’API ne donne accès qu’aux listes référencées par des variables.</li>
+</ul>
+</section>
+</section>
+<section id="suite-des-observations" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Suite des observations</h1>
+<section id="vue-densemble-1" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="vue-densemble-1"><span class="header-section-number">3.1</span> Vue d’ensemble</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -289,8 +446,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="rattachement-des-variables" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="rattachement-des-variables"><span class="header-section-number">1.2</span> Rattachement des variables</h2>
+<section id="rattachement-des-variables" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="rattachement-des-variables"><span class="header-section-number">3.2</span> Rattachement des variables</h2>
 <p>L’étape 3 de <code>main.py</code> ne lisait que les références posées directement sous la variable. En DDI 3.3, elles sont sous <code>VariableRepresentation</code> : sur EAR, aucune CodeList n’avait de variable. <code>_link_variables</code> s’appuie maintenant sur <code>extract_variables</code>.</p>
 <table class="caption-top table">
 <thead>
@@ -316,8 +473,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Cela répare le signal d’usage, la phase sémantique « via variables » et le compteur de variables, désormais affiché aussi dans la colonne de gauche.</p>
 <p>La règle de choix de la liste maître est documentée (note méthodologique) : première liste du groupe dans l’ordre du XML, registre nettoyé en tête.</p>
 </section>
-<section id="phase-floue-appariement-par-valeur" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="phase-floue-appariement-par-valeur"><span class="header-section-number">1.3</span> Phase floue : appariement par valeur</h2>
+<section id="phase-floue-appariement-par-valeur" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="phase-floue-appariement-par-valeur"><span class="header-section-number">3.3</span> Phase floue : appariement par valeur</h2>
 <p><code>_code_similarity</code> apparie d’abord les codes de même valeur (index, coût linéaire), puis cherche le meilleur appariement des codes restants seulement si chaque reste compte au plus 100 codes. Une paire dont le rapport des tailles est sous 0,75 est écartée sans calcul.</p>
 <table class="caption-top table">
 <colgroup>
@@ -351,8 +508,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="décisions-conservées-et-listes-écartées" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="décisions-conservées-et-listes-écartées"><span class="header-section-number">1.4</span> Décisions conservées et listes écartées</h2>
+<section id="décisions-conservées-et-listes-écartées" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="décisions-conservées-et-listes-écartées"><span class="header-section-number">3.4</span> Décisions conservées et listes écartées</h2>
 <p>La sauvegarde écrit <code>decisions.json</code> à la racine des sorties, à côté de <code>cleaned_codelists.json</code> : décisions <em>approuvé</em> / <em>rejeté</em> par paire (valables dans les deux sens), listes écartées et maîtres choisies. Au run suivant, le pipeline les réapplique.</p>
 <ul>
 <li>Une décision reprise est marquée <strong>↻ reprise</strong> sur la carte ; la changer efface la marque.</li>
@@ -361,8 +518,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>run_summary.json</code> compte <code>decisions_carried</code>.</li>
 </ul>
 </section>
-<section id="changer-la-liste-maître" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="changer-la-liste-maître"><span class="header-section-number">1.5</span> Changer la liste maître</h2>
+<section id="changer-la-liste-maître" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="changer-la-liste-maître"><span class="header-section-number">3.5</span> Changer la liste maître</h2>
 <ul>
 <li>Chaque membre d’un groupe porte ses <code>links</code> : toutes ses paires avec les autres membres.</li>
 <li><strong>⇅ Définir comme maître</strong> sur une carte : le doublon devient maître, l’ancienne maître devient doublon en attente ; badges, confiance et « via » sont recalculés depuis les liens ; les autres décisions sont conservées.</li>
@@ -372,8 +529,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Les cartes indiquent <strong>🔗 lié aussi à …</strong> (paires avec d’autres doublons) et, pour un doublon rejeté encore lié, suggèrent de le définir comme maître.</li>
 </ul>
 </section>
-<section id="codes-déchappement" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="codes-déchappement"><span class="header-section-number">1.6</span> Codes d’échappement</h2>
+<section id="codes-déchappement" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="codes-déchappement"><span class="header-section-number">3.6</span> Codes d’échappement</h2>
 <p><code>quality.split_codes</code> sépare codes métier et codes d’échappement : libellé commençant par « sans objet », « non concerné », « non renseigné », « non réponse », « indéterminé », « hors champ »…, ou valeur <code>_Z</code>, <code>_U</code>, <code>/</code>. Deux détections s’ajoutent après la phase floue :</p>
 <table class="caption-top table">
 <colgroup>
@@ -403,8 +560,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>Au moins 2 codes métier sont exigés. Sur BPE : <code>L_QUALITE_ZONAGE</code> / <code>_2023</code>, <code>L_VAR_SPECIF_2023</code> / <code>L_PRESENCE_ABSENCE</code>, <code>L_VAR_SPECIF_2023</code> / <code>_2021</code> (<code>1</code>/<code>0</code> contre <code>oui</code>/<code>non</code>), <code>L_QUALITE_XY</code> (<code>A</code> contre <code>Acceptable</code>). La carte rappelle les codes d’échappement de la maître et du doublon.</p>
 </section>
-<section id="listes-suspectes" class="level2" data-number="1.7">
-<h2 data-number="1.7" class="anchored" data-anchor-id="listes-suspectes"><span class="header-section-number">1.7</span> Listes suspectes</h2>
+<section id="listes-suspectes" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="listes-suspectes"><span class="header-section-number">3.7</span> Listes suspectes</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -433,16 +590,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>Une liste <code>placeholder</code> est comparée sur son <strong>nom</strong> normalisé, plus sur ses codes. Filtre origine <em>Listes suspectes ⚠</em> ; confirmation avant d’ajouter une liste suspecte au registre nettoyé. <code>run_summary.json</code> compte <code>placeholder</code>.</p>
 </section>
-<section id="versions-ddi-et-filiation" class="level2" data-number="1.8">
-<h2 data-number="1.8" class="anchored" data-anchor-id="versions-ddi-et-filiation"><span class="header-section-number">1.8</span> Versions DDI et filiation</h2>
+<section id="versions-ddi-et-filiation" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="versions-ddi-et-filiation"><span class="header-section-number">3.8</span> Versions DDI et filiation</h2>
 <ul>
 <li>L’extraction lit <code>r:Agency</code>, <code>r:Version</code> et <code>BasedOnObject</code>.</li>
 <li>Une seule version par identifiant, la plus récente (BPE : version 6 de <code>3ca0b23e</code> gardée, version 5 ignorée) ; compteur <code>older_versions_ignored</code>.</li>
 <li>L’en-tête affiche <code>agence:id:version</code> ; une carte indique « basé sur … » entre listes d’un même groupe (43 cas sur BPE). Indicateur seulement : pas de rejet automatique.</li>
 </ul>
 </section>
-<section id="api" class="level2" data-number="1.9">
-<h2 data-number="1.9" class="anchored" data-anchor-id="api"><span class="header-section-number">1.9</span> API</h2>
+<section id="api" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="api"><span class="header-section-number">3.9</span> API</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -476,8 +633,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>Nouveaux champs du registre des doublons : <code>links</code>, <code>escape_codes</code>, <code>quality_flags</code>, <code>agency</code>, <code>version</code>, <code>based_on</code> (toutes les listes), <code>decision_carried</code> (doublon), <code>dismissed</code>, <code>master_chosen</code>, <code>previous_parent</code> (entrée).</p>
 </section>
-<section id="tests-ajoutés" class="level2" data-number="1.10">
-<h2 data-number="1.10" class="anchored" data-anchor-id="tests-ajoutés"><span class="header-section-number">1.10</span> Tests ajoutés</h2>
+<section id="tests-ajoutés" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="tests-ajoutés"><span class="header-section-number">3.10</span> Tests ajoutés</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -521,8 +678,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="reste-à-traiter" class="level2" data-number="1.11">
-<h2 data-number="1.11" class="anchored" data-anchor-id="reste-à-traiter"><span class="header-section-number">1.11</span> Reste à traiter</h2>
+<section id="reste-à-traiter" class="level2" data-number="3.11">
+<h2 data-number="3.11" class="anchored" data-anchor-id="reste-à-traiter"><span class="header-section-number">3.11</span> Reste à traiter</h2>
 <ul>
 <li>CodeLists non référencées : export des listes sans variable référente (nécessite le XML complet du repository).</li>
 <li>Mise à jour des objets via l’API Colectica (<code>RegisterOrReplace</code>, <code>DELETE</code>).</li>
@@ -532,8 +689,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <hr>
 </section>
 </section>
-<section id="version-précédente-22-octobre-2026" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Version précédente (22 octobre 2026)</h1>
+<section id="version-précédente-22-octobre-2026" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Version précédente (22 octobre 2026)</h1>
 <p>Cette partie décrit ce qui avait changé depuis le push <code>4be5503</code> (« Truncate codelist for embedding ») : évolution de l’onglet <strong>Validation des doublons</strong>, correctifs de détection issus des remarques de Guillaume sur l’ancienne version, et nouvelle organisation des fichiers de sortie.</p>
 <table class="caption-top table">
 <colgroup>
@@ -571,10 +728,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <hr>
 </section>
-<section id="onglet-validation-des-doublons" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Onglet Validation des doublons</h1>
-<section id="deux-colonnes" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="deux-colonnes"><span class="header-section-number">3.1</span> Deux colonnes</h2>
+<section id="onglet-validation-des-doublons" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Onglet Validation des doublons</h1>
+<section id="deux-colonnes" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="deux-colonnes"><span class="header-section-number">5.1</span> Deux colonnes</h2>
 <ul>
 <li><strong>Colonne de gauche</strong> : une ligne par CodeList de référence (nom, identifiant, pastilles <em>approuvés / rejetés / en attente / total</em>). La première ligne est sélectionnée à l’ouverture.</li>
 <li><strong>Colonne de droite</strong> : l’en-tête de la CodeList sélectionnée, le tableau de ses <strong>modalités</strong> (valeur et étiquette de chaque code, repliable), puis une carte par doublon. Chaque carte garde sa décision, sa confiance, ses badges de détection et un bouton « Détails » qui ouvre la comparaison avec la CodeList principale.</li>
@@ -582,16 +739,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Stats, actions en masse, filtres et pagination restent au-dessus, sur toute la largeur, et s’appliquent à la colonne de gauche.</li>
 </ul>
 </section>
-<section id="filtres" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="filtres"><span class="header-section-number">3.2</span> Filtres</h2>
+<section id="filtres" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="filtres"><span class="header-section-number">5.2</span> Filtres</h2>
 <ul>
 <li>Les filtres <em>décision</em> et <em>origine</em> s’appliquent dès qu’on les change ; la recherche s’applique après 300 ms sans frappe. Le bouton « Filtrer » reste disponible.</li>
 <li>Le panneau de droite ne montre que les doublons correspondant au filtre de décision (par exemple « en attente »), avec la mention « X sur Y, filtre actif ».</li>
 <li>La recherche porte aussi sur le nom et l’identifiant des doublons et renvoie leur CodeList de référence.</li>
 </ul>
 </section>
-<section id="lisibilité-des-badges" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="lisibilité-des-badges"><span class="header-section-number">3.3</span> Lisibilité des badges</h2>
+<section id="lisibilité-des-badges" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="lisibilité-des-badges"><span class="header-section-number">5.3</span> Lisibilité des badges</h2>
 <ul>
 <li>Infobulles sur les pastilles de décision et sur les badges de détection.</li>
 <li>Une légende d’une ligne sous les filtres.</li>
@@ -600,10 +757,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <hr>
 </section>
 </section>
-<section id="registre-nettoyé" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Registre nettoyé</h1>
-<section id="ajout-en-lot" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="ajout-en-lot"><span class="header-section-number">4.1</span> Ajout en lot</h2>
+<section id="registre-nettoyé" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Registre nettoyé</h1>
+<section id="ajout-en-lot" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="ajout-en-lot"><span class="header-section-number">6.1</span> Ajout en lot</h2>
 <p>Les CodeLists <strong>sans doublon</strong> peuvent être ajoutées au registre nettoyé sans décision, avec <code>replaces</code> vide.</p>
 <ul>
 <li>Une case à cocher par ligne éligible ; les CodeLists avec doublons n’en ont pas.</li>
@@ -613,18 +770,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Une seule lecture et une seule écriture du fichier par action (un seul aller-retour S3), au lieu d’une écriture par CodeList.</li>
 </ul>
 </section>
-<section id="retrait-dune-liste-ajoutée-par-erreur" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="retrait-dune-liste-ajoutée-par-erreur"><span class="header-section-number">4.2</span> Retrait d’une liste ajoutée par erreur</h2>
+<section id="retrait-dune-liste-ajoutée-par-erreur" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="retrait-dune-liste-ajoutée-par-erreur"><span class="header-section-number">6.2</span> Retrait d’une liste ajoutée par erreur</h2>
 <p>Le bouton « ↩︎ Retirer du registre nettoyé » apparaît dans le panneau de droite pour une CodeList sans doublon déjà présente dans le registre. Seules les entrées sans <code>replaces</code> sont retirables : les autres résultent de décisions approuvées et se corrigent en changeant la décision puis en sauvegardant.</p>
 <p>Au chargement d’un registre, l’interface lit le registre nettoyé existant : le ✅ d’une CodeList déjà ajoutée est donc correct d’une session à l’autre.</p>
 <hr>
 </section>
 </section>
-<section id="détection" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Détection</h1>
+<section id="détection" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Détection</h1>
 <p>Ces changements corrigent des comportements relevés dans les observations sur l’ancienne version.</p>
-<section id="score-flou-symétrique" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="score-flou-symétrique"><span class="header-section-number">5.1</span> Score flou symétrique</h2>
+<section id="score-flou-symétrique" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="score-flou-symétrique"><span class="header-section-number">7.1</span> Score flou symétrique</h2>
 <p><code>_code_similarity</code> (<code>funnel.py</code>) divisait le nombre de codes appariés par la taille de la <strong>première</strong> liste de la paire. Une liste incluse dans une plus grande obtenait 100 % si elle passait en premier, et la paire était écartée dans l’ordre inverse. Le score dépendait donc de l’ordre des listes.</p>
 <p>Le score est maintenant rapporté à la taille de la <strong>plus grande</strong> liste :</p>
 <table class="caption-top table">
@@ -659,16 +816,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="confiance-100-réservé-à-lexact" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="confiance-100-réservé-à-lexact"><span class="header-section-number">5.2</span> Confiance : 100 % réservé à l’exact</h2>
+<section id="confiance-100-réservé-à-lexact" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="confiance-100-réservé-à-lexact"><span class="header-section-number">7.2</span> Confiance : 100 % réservé à l’exact</h2>
 <p>La confiance des détections floues et sémantiques est plafonnée à <strong>0,99</strong>. Un score de 100 % signifie désormais « signature exacte ».</p>
 </section>
-<section id="double-signalement-entre-phases" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="double-signalement-entre-phases"><span class="header-section-number">5.3</span> Double signalement entre phases</h2>
+<section id="double-signalement-entre-phases" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="double-signalement-entre-phases"><span class="header-section-number">7.3</span> Double signalement entre phases</h2>
 <p><code>used.update(master.id, slave.id)</code> ajoutait les <strong>caractères</strong> des identifiants au lieu des identifiants. Le filtre <code>in used</code> ne fonctionnait donc plus après la phase floue et une même paire pouvait ressortir aussi en « usage » ou « sémantique ». Les esclaves flous sont désormais marqués après la boucle floue : toutes les paires floues restent détectées (chaînes a→b→c comprises), mais les phases suivantes ne les re-signalent plus.</p>
 </section>
-<section id="badges-propres-à-la-liste-principale" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="badges-propres-à-la-liste-principale"><span class="header-section-number">5.4</span> Badges propres à la liste principale</h2>
+<section id="badges-propres-à-la-liste-principale" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="badges-propres-à-la-liste-principale"><span class="header-section-number">7.4</span> Badges propres à la liste principale</h2>
 <p>Le registre est présenté « doublon par rapport à la CodeList principale », mais les types de détection et la confiance d’un doublon étaient fusionnés avec toutes les paires l’impliquant, y compris avec d’autres doublons. Un doublon pouvait ainsi afficher « exact » et 100 % alors que ses codes différaient de ceux de la liste principale.</p>
 <ul>
 <li>Les types et la confiance viennent d’abord de la <strong>paire directe</strong> avec la liste principale.</li>
@@ -692,8 +849,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <hr>
 </section>
 </section>
-<section id="étape-sémantique-visible" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Étape sémantique visible</h1>
+<section id="étape-sémantique-visible" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Étape sémantique visible</h1>
 <p>Quand les variables <code>OPENAI_BASE_URL</code> et <code>OPENAI_API_KEY</code> manquent, l’étape sémantique est sautée. Cela n’était visible que dans la console.</p>
 <ul>
 <li>Le run enregistre un avertissement <code>{phase, status, reason}</code> dans <code>run_summary.json</code>. <code>status</code> vaut <code>skipped</code> (variables absentes), <code>disabled</code> (<code>--no-llm</code>) ou <code>partial</code> (listes trop longues exclues de la détection floue ; la limite, alors de 100 codes, est passée à 5 000 depuis).</li>
@@ -701,8 +858,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <hr>
 </section>
-<section id="sorties-dun-run" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Sorties d’un run</h1>
+<section id="sorties-dun-run" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Sorties d’un run</h1>
 <p>Chaque exécution écrit dans son propre dossier daté (UTC), sous la racine de sortie :</p>
 <pre><code>scrubber_output/
 ├── cleaned_codelists.json            # registre nettoyé, partagé et cumulé entre les runs
@@ -733,8 +890,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
-<section id="api-1" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> API</h1>
+<section id="api-1" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> API</h1>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -769,13 +926,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Les CodeLists qui ont des doublons sont refusées côté serveur par l’ajout en lot (<code>skipped_with_duplicates</code>), même si l’appel ne vient pas de l’interface.</p>
 <hr>
 </section>
-<section id="hors-périmètre-à-lépoque" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Hors périmètre à l’époque</h1>
+<section id="hors-périmètre-à-lépoque" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Hors périmètre à l’époque</h1>
 <p>Points alors non traités, repris depuis dans la partie <em>Suite des observations</em> : changer la liste maître, écarter une CodeList, valeurs d’échappement, versions et <code>BasedOnObject</code>, nombre de variables. Restent ouverts : CodeLists non référencées et mise à jour via l’API Colectica.</p>
 <hr>
 </section>
-<section id="tests-ajoutés-1" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Tests ajoutés</h1>
+<section id="tests-ajoutés-1" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Tests ajoutés</h1>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -885,12 +1042,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/InseeFrLab\.github\.io\/metadata-scrubber\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -899,8 +1057,69 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -914,6 +1133,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1076,44 +1296,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1211,6 +1441,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">
