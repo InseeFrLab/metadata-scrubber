@@ -452,6 +452,7 @@ def _load_api_corpus(api_scope: dict, audit_dir: str, summary: dict):
         "operations": corpus.operations,
         "skipped_operations": corpus.skipped,
         "restricted_objects": corpus.restricted,
+        "failed_objects": corpus.failed,
         "calls": client.calls,
         "cache_hits": client.cache_hits,
     }
@@ -476,6 +477,13 @@ def _load_api_corpus(api_scope: dict, audit_dir: str, summary: dict):
             "phase": "api",
             "status": "partial",
             "reason": f"{len(corpus.restricted)} objet(s) DDI non diffusé(s) par l'API (accès refusé), ignoré(s).",
+        })
+    if corpus.failed:
+        summary["warnings"].append({
+            "phase": "api",
+            "status": "partial",
+            "reason": f"{len(corpus.failed)} objet(s) DDI en erreur serveur (5xx), ignoré(s) ; "
+                      f"ils seront retentés au prochain run.",
         })
     return corpus
 

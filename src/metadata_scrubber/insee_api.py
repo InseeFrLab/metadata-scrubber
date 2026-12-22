@@ -95,6 +95,7 @@ class InseeMetadataClient:
         self.calls = 0        # appels réseau effectués
         self.cache_hits = 0   # objets lus dans le cache
         self.restricted: list[str] = []  # objets non publics (401/403), ignorés
+        self.failed: list[str] = []      # objets en erreur serveur (5xx), ignorés
 
     # ------------------------------------------------------------------
     # HTTP
@@ -105,6 +106,9 @@ class InseeMetadataClient:
 
         404 → None. 401/403 → None aussi : certains fichiers d'une opération
         publiée ne sont pas diffusés ; ils sont ignorés et notés dans `restricted`.
+        Un 429/5xx encore en erreur après le dernier essai → None aussi, noté
+        dans `failed` : un objet défectueux côté serveur ne fait pas échouer
+        tout le build.
         """
         url = f"{self.base_url}/{path.lstrip('/')}"
         for attempt in range(1, _MAX_ATTEMPTS + 1):
@@ -122,7 +126,14 @@ class InseeMetadataClient:
                     logger.warning("API Insee %s : accès refusé (HTTP %s), ignoré", url, resp.status_code)
                     self.restricted.append(path)
                     return None
-                if resp.status_code not in _RETRY_STATUSES or attempt == _MAX_ATTEMPTS:
+                if resp.status_code in _RETRY_STATUSES and attempt == _MAX_ATTEMPTS:
+                    logger.warning(
+                        "API Insee %s : HTTP %s après %d essais, objet ignoré",
+                        url, resp.status_code, _MAX_ATTEMPTS,
+                    )
+                    self.failed.append(path)
+                    return None
+                if resp.status_code not in _RETRY_STATUSES:
                     resp.raise_for_status()
                     return resp
                 logger.warning("API Insee %s : HTTP %s — nouvel essai", url, resp.status_code)

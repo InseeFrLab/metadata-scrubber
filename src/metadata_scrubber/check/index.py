@@ -138,10 +138,12 @@ def build_index(
         "operations": corpus.operations,
         "skipped_operations": corpus.skipped,
         "restricted_objects": corpus.restricted,
+        "failed_objects": corpus.failed,
         "counts": {
             "operations": len(corpus.operations),
             "operations_without_ddi": len(corpus.skipped),
             "restricted_objects": len(corpus.restricted),
+            "failed_objects": len(corpus.failed),
             "codelists": len(entries),
             "by_level": dict(levels),
         },

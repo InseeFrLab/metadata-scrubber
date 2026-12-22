@@ -113,6 +113,8 @@ class FakeApi:
             return httpx.Response(200, text=study_unit_xml(parts[2]))
         if parts[:2] == ["structures", "codelist"] and parts[3] == "restreinte":
             return httpx.Response(401)
+        if parts[:2] == ["structures", "codelist"] and parts[3] == "en-panne":
+            return httpx.Response(500)
         if parts[:2] == ["structures", "fichier"]:
             return httpx.Response(200, text=file_xml(parts[3]))
         if parts[:2] == ["structures", "codelist"] and parts[3] in CODELISTS:

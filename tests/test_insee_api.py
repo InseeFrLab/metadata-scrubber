@@ -99,3 +99,36 @@ def test_restricted_objects_are_skipped():
     client, _ = make_client()
     assert client.codelist_fragments(DdiRef("fr.insee", "restreinte", "1")) == []
     assert client.restricted == ["structures/codelist/fr.insee/restreinte/1"]
+    assert client.failed == []
+
+
+def test_5xx_objects_are_skipped(monkeypatch):
+    from metadata_scrubber.insee_api import DdiRef
+
+    monkeypatch.setattr("metadata_scrubber.insee_api.time.sleep", lambda _: None)
+    client, _ = make_client()
+    # 500 persistant : 4 essais, puis l'objet est ignoré et tracé, sans lever
+    assert client.codelist_fragments(DdiRef("fr.insee", "en-panne", "1")) == []
+    assert client.failed == ["structures/codelist/fr.insee/en-panne/1"]
+    assert client.calls == 4  # _MAX_ATTEMPTS
+
+
+def test_corpus_reports_failed_objects(monkeypatch):
+    from api_fixtures import CODELISTS, OPERATIONS
+
+    monkeypatch.setattr("metadata_scrubber.insee_api.time.sleep", lambda _: None)
+    # Opération qui référence une CodeList en erreur serveur (500)
+    saved = (dict(OPERATIONS), dict(CODELISTS))
+    try:
+        OPERATIONS["s2025"] = {"serie": "s1998", "files": {"pi-25": ["en-panne", "pays"]}}
+        CODELISTS["en-panne"] = ("N_en_panne", [("1", "Un")], None)
+        client, _ = make_client()
+        corpus = build_corpus(client, {"s2025": "s1998"}, log=lambda _: None)
+    finally:
+        OPERATIONS.clear()
+        OPERATIONS.update(saved[0])
+        CODELISTS.clear()
+        CODELISTS.update(saved[1])
+    assert corpus.failed == ["structures/codelist/fr.insee/en-panne/1"]
+    assert "1 objet(s) en erreur serveur (5xx)" in corpus.describe()
+    assert {cl.id for cl in extract_codelists(corpus.objects)} == {"pays"}

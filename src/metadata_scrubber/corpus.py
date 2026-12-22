@@ -27,6 +27,7 @@ class Corpus:
     operations: dict[str, dict] = field(default_factory=dict)  # op_id → infos et volumes
     skipped: dict[str, str] = field(default_factory=dict)      # op_id → raison
     restricted: list[str] = field(default_factory=list)        # objets non diffusés (401/403)
+    failed: list[str] = field(default_factory=list)            # objets en erreur serveur (5xx)
 
     def describe(self) -> str:
         """Résumé d'une ligne (journal, run_summary)."""
@@ -37,6 +38,8 @@ class Corpus:
         )
         if self.restricted:
             text += f", {len(self.restricted)} objet(s) non diffusé(s) ignoré(s)"
+        if self.failed:
+            text += f", {len(self.failed)} objet(s) en erreur serveur (5xx) ignoré(s)"
         return text
 
 
@@ -130,6 +133,7 @@ def build_corpus(
     for ref in codelist_refs:
         add(client.codelist_fragments(ref))
     corpus.restricted = list(client.restricted)
+    corpus.failed = list(client.failed)
     log(
         f"  [api] {corpus.describe()} · {client.calls} appel(s) réseau, "
         f"{client.cache_hits} objet(s) lus en cache"
