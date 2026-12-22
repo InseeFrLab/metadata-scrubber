@@ -1,15 +1,16 @@
 ---
 # Build & Push Metadata Scrubber → GHCR
 #
-# main / tags v* : images :latest (appli déployée par deploy/).
-# Branche refactor/use-api, ou lancement manuel sur une autre branche : image
-# :v2 seulement, déployée à part par deploy/v2 (la V1 n'est pas touchée).
+# main / tags v* : images :latest (V1, deploy/) et :v2 (V2, deploy/v2), plus
+# l'image scrubber-check (deploy/check). Un push sur une autre branche, ou un
+# lancement manuel, ne construit que l'image :v2 pour la tester sans toucher
+# la production.
 
 name: Build & Push
 
 on:
   push:
-    branches: [ main, refactor/use-api ]
+    branches: [ '**' ]
     tags: [ 'v*' ]
   workflow_dispatch:
 
@@ -40,6 +41,14 @@ jobs:
           tags: |
             ghcr.io/inseefrlab/metadata-scrubber:${{ github.sha }}
             ghcr.io/inseefrlab/metadata-scrubber:latest
+      - name: Build & push (V2)
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/inseefrlab/metadata-scrubber:v2
+            ghcr.io/inseefrlab/metadata-scrubber:v2-${{ github.sha }}
       - name: Build & push scrubber-check
         uses: docker/build-push-action@v5
         with:
