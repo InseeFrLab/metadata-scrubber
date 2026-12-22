@@ -167,6 +167,8 @@ def build_corpus(
     for ref in codelist_refs:
         fragments = client.codelist_fragments(ref)
         if extract:
+            # var_ids reste vide : les variables sont dans corpus.variables,
+            # pas dans le XML d'une CodeList (non utilisé par build_index).
             pending_cls.extend(extract_codelists(fragments))
         else:
             add(fragments)
