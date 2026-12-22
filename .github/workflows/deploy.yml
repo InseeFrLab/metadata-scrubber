@@ -3,9 +3,9 @@
 #
 # main / tags v* : images :latest (V1, deploy/) et :v2 (V2, deploy/v2), plus
 # l'image scrubber-check (deploy/check). Un push sur une autre branche, ou un
-# lancement manuel, ne construit que des images éphémères `:<sha>` (V1, V2 et
-# scrubber-check) : les tags flottants :latest / :v2 ne sont jamais écrasés
-# depuis une branche, la production n'est donc pas touchée.
+# lancement manuel, ne construit qu'une image éphémère `v2-<sha>` : les tags
+# flottants :latest / :v2 ne sont jamais écrasés depuis une branche, la
+# production n'est donc pas touchée.
 
 name: Build & Push
 
