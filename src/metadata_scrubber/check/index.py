@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from typing import Any, Callable
 
 from ..corpus import apply_provenance, build_corpus, resolve_operations
-from ..extractor import extract_codelists, extract_variables, read_bytes
+from ..extractor import read_bytes
 from ..funnel import prepare_signatures
 from ..insee_api import InseeMetadataClient
 from ..levels import COMMUNE, LEVEL_RANK, OFFICIELLE, SPECIFIQUE, suggest_level  # noqa: F401
@@ -113,12 +113,14 @@ def build_index(
     all_operations = not series and not operations
     ops = resolve_operations(client, operations=operations, series=series, all_operations=all_operations)
     log(f"[index] {len(ops)} opération(s) à parcourir.")
-    corpus = build_corpus(client, ops, log=log)
+    # extract=True : CodeLists et Variables extraites fichier par fichier, le
+    # XML (lxml) n'est pas conservé en mémoire (le corpus complet tient en 2 Gi).
+    corpus = build_corpus(client, ops, log=log, extract=True)
 
-    codelists = extract_codelists(corpus.objects)
+    codelists = corpus.codelists
     apply_provenance(codelists, corpus)
     vars_count: dict[str, int] = defaultdict(int)
-    for var in extract_variables(corpus.objects):
+    for var in corpus.variables:
         if var.cl_id:
             vars_count[var.cl_id] += 1
     entries = [_entry(cl, vars_count[cl.id]) for cl in codelists]

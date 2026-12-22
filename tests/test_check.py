@@ -55,6 +55,28 @@ def test_build_index(index_doc, tmp_path):
     assert read_index(path)["counts"] == index_doc["counts"]
 
 
+def test_build_index_extract_matches_xml():
+    """Le build streaming (extract=True) donne le même index que le mode XML."""
+    from metadata_scrubber.corpus import build_corpus, resolve_operations
+    from metadata_scrubber.extractor import extract_codelists, extract_variables
+
+    client, _ = make_client()
+    ops = resolve_operations(client, all_operations=True)
+    xml = build_corpus(client, ops, log=lambda _: None)
+    stream = build_corpus(client, ops, log=lambda _: None, extract=True)
+
+    def entries(codelists, variables):
+        counts = {}
+        for v in variables:
+            if v.cl_id:
+                counts[v.cl_id] = counts.get(v.cl_id, 0) + 1
+        from metadata_scrubber.check.index import _entry
+        return {e["id"]: e for e in (_entry(cl, counts.get(cl.id, 0)) for cl in codelists)}
+
+    assert entries(stream.codelists, stream.variables) == entries(
+        extract_codelists(xml.objects), extract_variables(xml.objects))
+
+
 def test_check_statuses(index):
     report = check_bytes(NEW_FILE, "nouvelle.xml", index)
     cls = _by_id(report)

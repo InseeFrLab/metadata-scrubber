@@ -13,15 +13,18 @@ from typing import Callable
 
 from lxml import etree
 
-from .extractor import _local, _text_of
+from .extractor import _local, _text_of, extract_codelists, extract_variables, latest_versions
 from .insee_api import DdiRef, InseeMetadataClient, code_list_reference
-from .types import CodeList
+from .types import CodeList, VariableRef
 
 
 @dataclass
 class Corpus:
     """Objets DDI d'un ensemble d'opérations et provenance de leurs CodeLists."""
     objects: list[etree._Element] = field(default_factory=list)
+    # Résultat en mode `extract=True` (le XML n'est alors pas conservé) :
+    codelists: list[CodeList] = field(default_factory=list)
+    variables: list[VariableRef] = field(default_factory=list)
     # cl_id → {"operations": {...}, "series": {...}}
     provenance: dict[str, dict[str, set[str]]] = field(default_factory=dict)
     operations: dict[str, dict] = field(default_factory=dict)  # op_id → infos et volumes
@@ -88,25 +91,55 @@ def build_corpus(
     client: InseeMetadataClient,
     operations: dict[str, str],
     log: Callable[[str], None] = print,
+    *,
+    extract: bool = False,
 ) -> Corpus:
     """Télécharge les fichiers et CodeLists des opérations ({op_id: serie_id}).
 
     Une opération sans description DDI (404) ou dont le StudyUnit ne référence
     aucun fichier est ignorée et notée dans `skipped`. Chaque CodeList n'est
     téléchargée qu'une fois, même si plusieurs opérations la partagent.
+
+    Args:
+        client: Client de l'API Métadonnées.
+        operations: {op_id: serie_id} à parcourir.
+        log: Journal (par défaut `print`).
+        extract: Si True, ne garde que les CodeLists et Variables extraites
+            (léger) au lieu des éléments XML (lxml, tout le corpus en mémoire) ;
+            voir `Corpus.codelists` et `Corpus.variables`.
     """
     corpus = Corpus()
     seen: set[tuple[str, str, str, str]] = set()
     codelist_refs: dict[DdiRef, None] = {}
+    # Mode `extract` : XML des variables de l'opération en cours, et de chaque
+    # CodeList au moment de son téléchargement (vidé aussitôt après).
+    xml_batch: list[etree._Element] = []
+    pending_cls: list[CodeList] = []
 
     def add(objs: list[etree._Element]) -> None:
         for obj in objs:
             if not isinstance(obj.tag, str):
                 continue
+            if extract:
+                xml_batch.append(obj)
+                continue
             key = _object_key(obj)
             if key not in seen:
                 seen.add(key)
                 corpus.objects.append(obj)
+
+    def flush() -> None:
+        """Extrait CodeLists et Variables du lot en attente, puis le libère."""
+        if not extract or not xml_batch:
+            return
+        corpus.codelists.extend(extract_codelists(list(xml_batch)))
+        corpus.variables.extend(extract_variables(list(xml_batch)))
+        xml_batch.clear()
+
+    # En mode `extract`, le lot ne garde que le XML de l'opération en cours (ses
+    # variables) : le XML du corpus n'est jamais tout en mémoire. Chaque CodeList
+    # est extraite à son tour (le XML d'une liste ne compte pas pour var_ids,
+    # qui viennent des variables) et regroupée par version en fin de parcours.
 
     for i, (op_id, serie_id) in enumerate(operations.items(), 1):
         files = client.operation_files(op_id)
@@ -128,10 +161,17 @@ def build_corpus(
                 if serie_id:
                     prov["series"].add(serie_id)
         corpus.operations[op_id] = {"serie": serie_id, "files": len(files), "variables": n_vars}
+        flush()
         log(f"  [api] {i}/{len(operations)} {op_id} : {len(files)} fichier(s), {n_vars} variable(s)")
 
     for ref in codelist_refs:
-        add(client.codelist_fragments(ref))
+        fragments = client.codelist_fragments(ref)
+        if extract:
+            pending_cls.extend(extract_codelists(fragments))
+        else:
+            add(fragments)
+    if extract:
+        corpus.codelists.extend(latest_versions(pending_cls))
     corpus.restricted = list(client.restricted)
     corpus.failed = list(client.failed)
     log(
