@@ -69,7 +69,8 @@ des opérations publiées dans l'API Métadonnées de l'Insee.
 Avec la source API, chaque CodeList connaît les **opérations et séries** qui
 l'utilisent (affichées à l'étape Valider) ; les opérations sans
 description DDI et les objets non diffusés par l'API (accès refusé) sont
-signalés en avertissement.
+signalés en avertissement. Un objet en erreur serveur persistante (HTTP 5xx)
+est ignoré et signalé lui aussi ; il est retenté au run suivant.
 
 ![Formulaire de configuration du pipeline](img/app_lancer_pipeline.png){width="700px"}
 

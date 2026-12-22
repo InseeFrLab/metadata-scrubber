@@ -581,6 +581,9 @@ retélécharge que les nouvelles versions (série BTS : 116 appels au premier ru
 Limites : l'API ne décrit que les opérations publiées (BTS : 2 opérations sur
 9 ont des fichiers DDI) ; certains fichiers d'une opération publiée ne sont pas
 diffusés (HTTP 401) : ils sont ignorés et signalés dans `run_summary.json`.
+Un objet en erreur serveur persistante (HTTP 429/5xx après 4 essais) est
+ignoré de la même façon et signalé (`failed_objects`) : un objet défectueux
+côté API ne fait pas échouer tout le run, et il est retenté au run suivant.
 
 ## Lignée (`BasedOnObject`)
 

@@ -36,6 +36,7 @@ extension, lignée `BasedOnObject`, proche) sont décrites dans la
 | Opérations parcourues | 617 (33 avec fichiers DDI, 584 sans) |
 | CodeLists dans l'index | 7 083 publiées + 13 listes du COG (11 suggérées « commune ») |
 | Objets non diffusés (HTTP 401) | 6, ignorés |
+| Objets en erreur serveur persistante (HTTP 5xx) | ignorés et retentés au build suivant |
 | Construction de l'index | ~27 min au premier passage (7 881 appels), puis rapide grâce au cache |
 | Taille de l'index | 3,3 Mo (JSON compressé) |
 | Chargement de l'index | ~9 s (une fois, au démarrage de l'API) |
