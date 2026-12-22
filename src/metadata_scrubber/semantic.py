@@ -520,13 +520,13 @@ def llm_judge(
         except (ValueError, TypeError, KeyError):
             if verbose:
                 print(
-                    f"    parse ÉCHEC — JSON non conforme, fallback."
+                    "    parse ÉCHEC — JSON non conforme, fallback."
                 )
             pass
 
     # Fallback : ne pas conclure
     if verbose:
-        print(f"    parse ÉCHEC — fallback")
+        print("    parse ÉCHEC — fallback")
     return _JudgeResult(meme_concept=False, confiance=0.0, raison="Réponse non parseable")
 
 

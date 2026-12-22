@@ -20,8 +20,13 @@ import json
 import os
 from collections import defaultdict
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
+from metadata_scrubber.levels import suggest_level
 from metadata_scrubber.quality import split_codes
+
+if TYPE_CHECKING:
+    from metadata_scrubber.types import CodeList
 
 
 @dataclass
@@ -55,6 +60,11 @@ def _serialize_minimal(cl) -> dict:
         "agency": getattr(cl, "agency", ""),
         "version": getattr(cl, "version", ""),
         "based_on": list(getattr(cl, "based_on", [])),
+        "urn": getattr(cl, "urn", ""),
+        "operations": sorted(getattr(cl, "operations", ())),
+        "series": sorted(getattr(cl, "series", ())),
+        "level": getattr(cl, "level", ""),
+        "level_suggested": suggest_level(cl) if hasattr(cl, "series") else "",
         "cat_ids": sorted(cl.cat_ids),
         "vars": cl.vars or [],
         "origin": getattr(cl, "origin", "xml"),
@@ -241,6 +251,9 @@ def build_duplicates_registry(
                     "agency": getattr(cl_by_id[d.id], "agency", ""),
                     "version": getattr(cl_by_id[d.id], "version", ""),
                     "based_on": list(getattr(cl_by_id[d.id], "based_on", [])),
+                    "urn": getattr(cl_by_id[d.id], "urn", ""),
+                    "operations": sorted(getattr(cl_by_id[d.id], "operations", ())),
+                    "series": sorted(getattr(cl_by_id[d.id], "series", ())),
                     "cat_ids": d.cat_ids,
                     "vars": d.vars,
                     "detection_types": sorted(d.detection_types),

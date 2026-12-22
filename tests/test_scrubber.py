@@ -12,8 +12,12 @@ import pytest
 # normalize.py
 # =====================================================================
 
-from metadata_scrubber.normalize import normalize, signature_from_codes
+from metadata_scrubber.extractor import full_extract
+from metadata_scrubber.funnel import detect_exact_duplicates, detect_fuzzy_duplicates
+from metadata_scrubber.signals import cross_check, find_usage_groups
 from metadata_scrubber.namespace import detect_ddi_namespace
+from metadata_scrubber.normalize import normalize, signature_from_codes
+from metadata_scrubber.types import CandidateFusion, CodeList
 
 
 class TestNormalize:
@@ -54,8 +58,6 @@ class TestSignatureFromCodes:
 # funnel.py
 # =====================================================================
 
-from metadata_scrubber.funnel import detect_exact_duplicates, detect_fuzzy_duplicates
-from metadata_scrubber.types import CodeList
 
 
 class TestDetectExactDuplicates:
@@ -119,7 +121,6 @@ class TestDetectFuzzyDuplicates:
 # signals.py
 # =====================================================================
 
-from metadata_scrubber.signals import cross_check, find_usage_groups
 
 
 class TestCrossCheck:
@@ -172,7 +173,6 @@ class TestFindUsageGroups:
 # types.py
 # =====================================================================
 
-from metadata_scrubber.types import CandidateFusion
 
 
 class TestCandidateFusion:
@@ -353,13 +353,10 @@ class TestExtractFromXML:
 # Reporting — duplicates_registry
 # =====================================================================
 
-from metadata_scrubber.extractor import full_extract
 
 
 class TestDuplicatesRegistry:
     def test_empty_candidates(self):
-        from metadata_scrubber.funnel import detect_exact_duplicates, detect_fuzzy_duplicates
-        from metadata_scrubber.normalize import signature_from_codes
         from metadata_scrubber.reporting.duplicates_registry import (
             build_duplicates_registry,
             write_duplicates_registry,
