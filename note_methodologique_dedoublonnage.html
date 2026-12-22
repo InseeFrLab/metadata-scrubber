@@ -993,7 +993,7 @@ window.Quarto = {
 /structures/fichier/{agency}/{id}/{v}   → Variables : CodeListReference (agence, id, version)
 /structures/codelist/{agency}/{id}/{v}  → CodeList + Codes + Catégories</code></pre>
 <p>Les fragments renvoyés sont lus par <code>extractor</code>, sans adaptation. <code>corpus</code> garde la <strong>provenance</strong> de chaque CodeList (opérations et séries qui l’utilisent). Les objets DDI versionnés sont immuables : ils sont mis en cache (<code>api_cache/&lt;type&gt;/&lt;agence&gt;/&lt;id&gt;/&lt;version&gt;.xml</code>), si bien qu’un nouveau run ne retélécharge que les nouvelles versions (série BTS : 116 appels au premier run, 10 ensuite).</p>
-<p>Limites : l’API ne décrit que les opérations publiées (BTS : 2 opérations sur 9 ont des fichiers DDI) ; certains fichiers d’une opération publiée ne sont pas diffusés (HTTP 401) : ils sont ignorés et signalés dans <code>run_summary.json</code>.</p>
+<p>Limites : l’API ne décrit que les opérations publiées (BTS : 2 opérations sur 9 ont des fichiers DDI) ; certains fichiers d’une opération publiée ne sont pas diffusés (HTTP 401) : ils sont ignorés et signalés dans <code>run_summary.json</code>. Un objet en erreur serveur persistante (HTTP 429/5xx après 4 essais) est ignoré de la même façon et signalé (<code>failed_objects</code>) : un objet défectueux côté API ne fait pas échouer tout le run, et il est retenté au run suivant.</p>
 </section>
 <section id="lignée-basedonobject" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="lignée-basedonobject"><span class="header-section-number">5.2</span> Lignée (<code>BasedOnObject</code>)</h2>

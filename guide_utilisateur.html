@@ -312,7 +312,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Avec la source API, chaque CodeList connaît les <strong>opérations et séries</strong> qui l’utilisent (affichées à l’étape Valider) ; les opérations sans description DDI et les objets non diffusés par l’API (accès refusé) sont signalés en avertissement.</p>
+<p>Avec la source API, chaque CodeList connaît les <strong>opérations et séries</strong> qui l’utilisent (affichées à l’étape Valider) ; les opérations sans description DDI et les objets non diffusés par l’API (accès refusé) sont signalés en avertissement. Un objet en erreur serveur persistante (HTTP 5xx) est ignoré et signalé lui aussi ; il est retenté au run suivant.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="img/app_lancer_pipeline.png" class="img-fluid figure-img" width="700"></p>

@@ -239,18 +239,22 @@ API Insee ─► scrubber-check index build ─► reference_index.json.gz ─�
 <td>6, ignorés</td>
 </tr>
 <tr class="even">
+<td>Objets en erreur serveur persistante (HTTP 5xx)</td>
+<td>ignorés et retentés au build suivant</td>
+</tr>
+<tr class="odd">
 <td>Construction de l’index</td>
 <td>~27 min au premier passage (7 881 appels), puis rapide grâce au cache</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Taille de l’index</td>
 <td>3,3 Mo (JSON compressé)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Chargement de l’index</td>
 <td>~9 s (une fois, au démarrage de l’API)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Contrôle de BTS 2024 (47 listes)</td>
 <td>~8 s contre la base complète, &lt; 1 s contre une série</td>
 </tr>
