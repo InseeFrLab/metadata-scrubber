@@ -261,6 +261,7 @@ API Insee ─► scrubber-check index build ─► reference_index.json.gz ─�
 </tbody>
 </table>
 <p>Le temps de contrôle est surtout celui du score flou (comparaison des libellés avec <code>difflib</code>), calculé seulement pour les listes qui partagent au moins la moitié de leurs codes (valeur ou libellé) avec la liste contrôlée.</p>
+<p>Le build extrait les CodeLists et Variables au fil de l’eau (<code>build_corpus(..., extract=True)</code>) : le XML du corpus n’est jamais tenu en mémoire d’un bloc (le CronJob est limité à 4 Gi).</p>
 </section>
 </section>
 <section id="statuts-du-rapport" class="level1" data-number="2">
